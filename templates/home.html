@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}MyC - Welcome home!{% endblock %}
+{% block content %}
+<h1 class="text-center">MyC - Make Your Country!</h1>
+<div class="mt-4">
+    {% for country in countries %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <img src="{{ url_for('static', filename='uploads/' ~ country.flag) }}"
+                 class="card-img-top border-bottom"
+                 alt="{{ country.official_name }} flag"
+                 style="max-height: 200px; object-fit: contain;">
+            <div class="card-body">
+                <h5 class="card-title">{{ country.international_name }}</h5>
+            </div>
+            <div class="card-footer text-center">
+                <a href="{{ url_for('country.view', id=country.id) }}" class="btn btn-secondary w-100">View</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

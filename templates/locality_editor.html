@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}MyC - Creator{% endblock %}
+{% block content %}
+<h1 class="text-center">Locality Editor</h1>
+<form method="POST" enctype="multipart/form-data" class="w-95 mx-auto mt-4">
+    <div class="row">
+        <div class="col w-100">
+            <div class="form-group">
+                <label>Official name</label>
+                <input class="form-control" type="text" name="official_name" value="{{ locality.official_name }}" placeholder="Official name" required>
+            </div>
+            <div class="form-group">
+                <label>Locality class</label>
+                <select class="form-control" name="locality_class" required>
+                    <option value="Village" {% if locality and locality.locality_class == "Village" %}selected{% endif %}>Village</option>
+                    <option value="Town" {% if locality and locality.locality_class == "Town" %}selected{% endif %}>Town</option>
+                    <option value="City" {% if locality and locality.locality_class == "City" %}selected{% endif %}>City</option>
+                    <option value="Administrative Center" {% if locality and locality.locality_class == "Administrative Center" %}selected{% endif %}>Administrative Center</option>
+                    <option value="Capital" {% if locality and locality.locality_class == "Capital" %}selected{% endif %}>Capital</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Estimated population</label>
+                <input class="form-control" type="number" name="population" value="{{ locality.population }}" placeholder="Population" required>
+            </div>
+            <div class="form-group mt-3">
+                <label>Description</label>
+                <textarea rows="14" class="form-control" name="about" placeholder="Description">{{ locality.about }}</textarea>
+            </div>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary w-100 mx-auto mt-4">{% if locality %}Save{% else %}Create{% endif %}</button>
+</form>
+{% if locality %}
+<form action="{{ url_for('locality.delete', id=locality.id) }}" method="POST" class="mt-2 d-inline">
+  <button type="submit" class="btn btn-danger w-15 mx-auto mt-2"
+          onclick="return confirm('Are you sure you want to delete this locality?');">
+    Delete
+  </button>
+</form>
+{% endif %}
+{% endblock %}

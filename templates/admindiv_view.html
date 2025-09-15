@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}MyC - Country{% endblock %}
+{% block content %}
+<h1 class="text-center">Administrative Division of {{ country.international_name }}</h1>
+<div class="w-95 mx-auto mt-4">
+    <div class="row">
+        <div class="col w-50">
+            <div>
+                <label>Official name</label>
+                <h2>{{ admindiv.official_name }}</h2>
+            </div>
+            {% if center_ad %}
+            <h5>
+              Administrative Center:
+              <a href="{{ url_for('locality.view', id=center_ad.id) }}">
+                {{ center_ad.official_name }}
+              </a>
+            </h5>
+            {% endif %}
+            <h5>
+              Country:
+              <a href="{{ url_for('country.view', id=country.id) }}">
+                {{ country.international_name }}
+              </a>
+            </h5>
+            <h5>
+              Population: {{ population }}
+            </h5>
+            <h5>
+              Area: {{ admindiv.area }} km²
+            </h5>
+            <div class="form-group mt-3">
+                <label>Description</label>
+                <textarea rows="14" class="form-control" disabled>{{ admindiv.about }}</textarea>
+            </div>
+            {% if user.id == country.user_id %}
+            <a href="{{ url_for('admindiv.edit', id=admindiv.id) }}"><button type="submit" class="btn btn-primary w-15 mx-auto mt-4">Edit</button></a>
+            {% endif %}
+        </div>
+        <div class="col w-50 text-center">
+            <label>Flag</label>
+            <div class="mb-3">
+                <img src="{{ url_for('static', filename='uploads/' ~ admindiv.flag) }}"
+                 alt="Flag preview"
+                 class="img-fluid border rounded mb-2" width="100%">
+            </div>
+            <a href="{{ url_for('locality.list', id=admindiv.id) }}"><button type="submit" class="btn btn-secondary w-100 mx-auto">View Localities ({{ locs_amount }})</button></a>
+            <a href="{{ url_for('admindiv.list', id=country.id) }}"><button type="submit" class="btn btn-secondary w-100 mx-auto mt-2">Return to list</button></a>
+        </div>
+    </div>
+</div>
+{% endblock %}

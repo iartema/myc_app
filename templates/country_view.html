@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}MyC - Country{% endblock %}
+{% block content %}
+<h1 class="text-center">{{ country.international_name }}</h1>
+<h5 class="text-center">by <a href="{{ url_for('auth.profile', username=creator.username) }}">@{{ creator.username }}</a></h5>
+<div class="w-95 mx-auto mt-4">
+    <div class="row">
+        <div class="col w-50">
+            <div>
+                <label>Official name</label>
+                <h2>{{ country.official_name }}</h2>
+            </div>
+            {% if capital %}
+            <h5>
+              Capital:
+              <a href="{{ url_for('locality.view', id=capital.id) }}">
+                {{ capital.official_name }}
+              </a>
+            </h5>
+            {% endif %}
+            <h5>
+              Population: {{ population }}
+            </h5>
+            <h5>
+              Area: {{ area }} km²
+            </h5>
+            <div class="form-group mt-3">
+                <label>Description</label>
+                <textarea rows="14" class="form-control" disabled>{{ country.about }}</textarea>
+            </div>
+            {% if user.id == country.user_id %}
+            <a href="{{ url_for('country.edit', id=country.id) }}"><button type="submit" class="btn btn-primary w-15 mx-auto mt-4">Edit</button></a>
+            {% endif %}
+        </div>
+        <div class="col w-50 text-center">
+            <label>Flag</label>
+            <div class="mb-3">
+                <img src="{{ url_for('static', filename='uploads/' ~ country.flag) }}"
+                 alt="Flag preview"
+                 class="img-fluid border rounded mb-2" width="100%">
+            </div>
+            <a href="{{ url_for('admindiv.list', id=country.id) }}"><button type="submit" class="btn btn-secondary w-100 mx-auto">View Administrative Divisions ({{ ads_amount }})</button></a>
+        </div>
+    </div>
+</div>
+{% endblock %}

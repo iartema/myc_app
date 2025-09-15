@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}MyC - Country{% endblock %}
+{% block content %}
+{% if locality.locality_class == "Capital" %}
+<h1 class="text-center">{{ locality.locality_class }} of {{ country.international_name }} ({{ admindiv.official_name }})</h1>
+{% else %}
+<h1 class="text-center">{{ locality.locality_class }} of {{ admindiv.official_name }} ({{ country.international_name }})</h1>
+{% endif %}
+<div class="w-95 mx-auto mt-4">
+    <div class="row">
+        <div class="col w-100">
+            <div>
+                <label>Official name</label>
+                <h2>{{ locality.official_name }}</h2>
+            </div>
+            <h5>
+              Country:
+              <a href="{{ url_for('country.view', id=country.id) }}">
+                {{ country.international_name }}
+              </a>
+            </h5>
+            <h5>
+              Administrative Division:
+              <a href="{{ url_for('admindiv.view', id=admindiv.id) }}">
+                {{ admindiv.official_name }}
+              </a>
+            </h5>
+            <h5>
+              Estimated population: {{ locality.population }}
+            </h5>
+            <div class="form-group mt-3">
+                <label>Description</label>
+                <textarea rows="14" class="form-control" disabled>{{ locality.about }}</textarea>
+            </div>
+        </div>
+    </div>
+    <a href="{{ url_for('locality.list', id=admindiv.id) }}"><button type="submit" class="btn btn-secondary w-100 mx-auto mt-4">View localities</button></a>
+    {% if user.id == country.user_id %}
+    <a href="{{ url_for('locality.edit', id=locality.id) }}"><button type="submit" class="btn btn-primary w-15 mx-auto mt-2">Edit</button></a>
+    {% endif %}
+</div>
+{% endblock %}
